@@ -424,7 +424,7 @@ function renderProductos() {
                         : '')
                 ) +
                 '<img src="' + p.imagen + '" alt="' + p.nombre +
-                '" loading="lazy" style="'
+                '" loading="lazy" style="' +
                 (agotado ? 'filter:grayscale(45%) opacity(0.8)' : '') +
                 '">' +
             '</div>' +
