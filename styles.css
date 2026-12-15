@@ -3013,64 +3013,44 @@ a.contacto-item:hover {
 }
 
 
-/* =========================================
-   OLIBU — TEMPORADA NAVIDEÑA
-   Fondos borgoña + decoración inferior fija
-========================================= */
-.categorias-visuales,
-.productos-section {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(153, 28, 42, 0.92) 0%, rgba(119, 12, 25, 0.98) 58%, #650912 100%);
-  position: relative;
+
+
+/* OLIBU NAVIDAD — ROJO CONTINUO EN TODA LA WEB */
+:root { --navidad-rojo: #790d1b; --navidad-rojo-oscuro: #5f0914; }
+body { background: var(--navidad-rojo-oscuro); }
+.banners-publicitarios, .categorias-visuales, .productos-section,
+.banner-fullwidth, .destacados-section, .historia-section,
+.beneficios-section, .contacto-section {
+  background: linear-gradient(145deg, var(--navidad-rojo) 0%, #710b19 52%, var(--navidad-rojo-oscuro) 100%);
   color: #fff;
 }
-.categorias-visuales { padding-bottom: 58px; }
-.productos-section { padding-top: 82px; padding-bottom: 120px; }
-.categorias-visuales .cat-titulo,
-.productos-section .section-title { color: #fff; }
-.categorias-visuales .cat-titulo em,
-.productos-section .section-title em { color: #e3c34c; }
-.categorias-visuales .cat-subtitulo,
-.productos-section .section-pretitle,
-.productos-section .section-subtitle,
-.productos-section .resultados-info { color: #f4e8dc; }
-.productos-section .section-pretitle { color: #f1d98a; }
-.productos-section .categorias-scroll button {
-  border-color: rgba(255,255,255,.82);
-  color: #fff;
-  background: rgba(255,255,255,.035);
+.categorias-visuales .cat-titulo, .productos-section .section-title,
+.destacados-section .section-title, .historia-section .section-title,
+.beneficios-section .section-title, .contacto-section .section-title { color: #fff; }
+.categorias-visuales .cat-titulo em, .productos-section .section-title em,
+.destacados-section .section-title em, .historia-section .section-title em,
+.beneficios-section .section-title em, .contacto-section .section-title em { color: #e5c65d; }
+.categorias-visuales .cat-subtitulo, .productos-section .section-pretitle,
+.productos-section .section-subtitle, .productos-section .resultados-info,
+.historia-section p, .beneficios-section .section-subtitle,
+.contacto-section .section-subtitle { color: rgba(255,255,255,.84); }
+.productos-section .section-pretitle, .historia-section .section-pretitle,
+.beneficios-section .section-pretitle, .contacto-section .section-pretitle { color: #f0d77e; }
+.historia-section .valor-item { background: rgba(255,255,255,.12); color: #fff; }
+.beneficio-card { background: #fff; color: var(--negro); border-color: rgba(255,255,255,.16); }
+.contacto-item { background: rgba(255,255,255,.94); color: var(--negro); }
+.contacto-item p, .contacto-item strong { color: var(--negro); }
+.banner-fullwidth { background: linear-gradient(135deg, #8b1422 0%, #6d0a18 100%); }
+.bfp-item { background: rgba(255,255,255,.10); border-color: rgba(232,213,160,.38); }
+.footer { background: linear-gradient(145deg, #690b18 0%, #4d0711 100%); }
+.carrito-badge { border-color: var(--navidad-rojo); }
+.product-img-wrap img, .dest-img-wrap img {
+  width: 100%; height: 100%; object-fit: contain; background: var(--beige);
 }
-.productos-section .categorias-scroll button:hover {
-  border-color: #e3c34c;
-  color: #ffe9a0;
-}
-.productos-section .categorias-scroll button.activa {
-  background: var(--verde);
-  border-color: #d6b64e;
-  color: #fff;
-}
-.productos-section .buscador {
-  border-color: rgba(255,255,255,.75);
-}
-.productos-section .search-icon { color: #6b7c73; }
-.productos-section .cat-card,
-.productos-section .product-card { color: var(--negro); }
+/* La cenefa queda al final del documento, sin tapar contenido mientras se navega. */
 #olibu-christmas-footer {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: clamp(68px, 8vw, 116px);
-  object-fit: fill;
-  object-position: bottom center;
-  pointer-events: none;
-  z-index: 9001;
+  position: relative; display: block; width: 100%;
+  height: clamp(76px, 8vw, 116px); object-fit: fill;
+  margin-top: -1px; pointer-events: none; z-index: 3;
 }
-@media (max-width: 768px) {
-  .productos-section { padding-top: 64px; padding-bottom: 100px; }
-  .categorias-visuales { padding-bottom: 42px; }
-  #olibu-christmas-footer { height: 76px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #olibu-christmas-footer { display: none; }
-}
+@media (max-width: 768px) { #olibu-christmas-footer { height: 76px; } }
