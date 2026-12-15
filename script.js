@@ -424,7 +424,7 @@ function renderProductos() {
                         : '')
                 ) +
                 '<img src="' + p.imagen + '" alt="' + p.nombre +
-                '" loading="lazy" style="' +
+                '" loading="lazy" onerror="this.onerror=null;this.src=\'img/producto-sin-imagen.svg\';" style="'
                 (agotado ? 'filter:grayscale(45%) opacity(0.8)' : '') +
                 '">' +
             '</div>' +
@@ -487,7 +487,8 @@ function abrirModal(id) {
   productoModal = p;
   cantidadModal = 1;
 
-  document.getElementById('modal-img').src = p.imagen;
+  document.getElementById('modal-img').src = p.imagen || 'img/producto-sin-imagen.svg';
+  document.getElementById('modal-img').onerror = function() { this.onerror = null; this.src = 'img/producto-sin-imagen.svg'; };
   document.getElementById('modal-img').alt = p.nombre;
   document.getElementById('modal-nombre').textContent = p.nombre;
   document.getElementById('modal-categoria').textContent = p.categoria;
@@ -624,7 +625,7 @@ function actualizarCarrito() {
     li.className = 'item-carrito';
     li.innerHTML =
       '<div class="item-top">' +
-        '<img class="item-img" src="' + producto.imagen + '" alt="' + producto.nombre + '">' +
+        '<img class="item-img" src="' + producto.imagen + '" alt="' + producto.nombre + '" onerror="this.onerror=null;this.src=\'img/producto-sin-imagen.svg\';">' +
         '<div class="item-detalles">' +
           '<p class="item-nombre">' + producto.nombre + '</p>' +
           '<p class="item-precio-unit">S/ ' + precioUnitario.toFixed(2) + ' c/u</p>' +
@@ -844,7 +845,7 @@ function renderDestacados() {
     card.className = 'dest-card';
     card.innerHTML =
       '<div class="dest-img-wrap">' +
-        '<img src="' + p.imagen + '" alt="' + p.nombre + '" loading="lazy" style="' + (agotado ? 'filter:grayscale(45%) opacity(0.8)' : '') + '">' +
+        '<img src="' + p.imagen + '" alt="' + p.nombre + '" loading="lazy" onerror="this.onerror=null;this.src=\'img/producto-sin-imagen.svg\';" style="' + (agotado ? 'filter:grayscale(45%) opacity(0.8)' : '') + '">' +
         (agotado ? '<span class="dest-tag" style="background:#c0392b;">AGOTADO</span>' : (precioMay ? '<span class="dest-tag">Mayorista</span>' : '')) +
       '</div>' +
       '<div class="dest-info">' +
