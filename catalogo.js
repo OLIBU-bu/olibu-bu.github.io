@@ -25,7 +25,7 @@ async function cargarCatalogo() {
       SB_URL +
       '/rest/v1/productos' +
       '?select=id,nombre,categoria,imagen,precio,stock,producto_precios(min,precio)' +
-      '&activo=eq.true&mostrar_web=eq.true' +
+      '&mostrar_web=eq.true&precio=gt.0' +
       '&order=nombre.asc';
 
     const res = await fetch(url, {
