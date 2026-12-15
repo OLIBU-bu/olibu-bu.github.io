@@ -599,8 +599,10 @@ function actualizarCarrito() {
   const emptyEl = document.getElementById('carrito-empty');
   const footerEl = document.getElementById('carrito-footer');
   const mayNoteEl = document.getElementById('carrito-mayorista-note');
+  const ubicacionEl = document.getElementById('carrito-ubicacion');
 
   listaEl.innerHTML = '';
+  if (ubicacionEl) ubicacionEl.style.display = carrito.length ? 'block' : 'none';
   let total = 0;
   let hayMayorista = false;
 
@@ -675,13 +677,61 @@ function cerrarCarrito() {
   document.body.style.overflow = '';
 }
 
+/* UBICACIÓN DE ENTREGA */
+const OLIBU_UBICACION_KEY = 'olibu_ubicacion_entrega';
+
+function cargarUbicacionCarrito() {
+  try {
+    const u = JSON.parse(localStorage.getItem(OLIBU_UBICACION_KEY) || 'null');
+    if (!u) return;
+    ['departamento','provincia','distrito'].forEach(function(k) {
+      const el = document.getElementById('pedido-' + k);
+      if (el) el.value = u[k] || '';
+    });
+    const estado = document.getElementById('ubicacion-estado');
+    if (estado) estado.textContent = 'Ubicación guardada.';
+  } catch (e) { console.warn('No se pudo recuperar la ubicación:', e); }
+}
+
+function guardarUbicacionCarrito(silencioso) {
+  const u = {};
+  ['departamento','provincia','distrito'].forEach(function(k) {
+    u[k] = (document.getElementById('pedido-' + k)?.value || '').trim();
+  });
+  if (!u.departamento || !u.provincia || !u.distrito) {
+    if (!silencioso) mostrarToast('Completa los tres campos de ubicación.');
+    return false;
+  }
+  try { localStorage.setItem(OLIBU_UBICACION_KEY, JSON.stringify(u)); }
+  catch (e) { console.warn('No se pudo guardar la ubicación:', e); }
+  const estado = document.getElementById('ubicacion-estado');
+  if (estado) estado.textContent = '✓ Ubicación guardada.';
+  if (!silencioso) mostrarToast('Ubicación guardada correctamente.');
+  return true;
+}
+
 /* ===========================
    COMPRAR POR WHATSAPP
 =========================== */
 function comprarWhatsApp() {
   if (carrito.length === 0) return;
 
+  const departamento = (document.getElementById('pedido-departamento')?.value || '').trim();
+  const provincia = (document.getElementById('pedido-provincia')?.value || '').trim();
+  const distrito = (document.getElementById('pedido-distrito')?.value || '').trim();
+
+  if (!departamento || !provincia || !distrito) {
+    mostrarToast('Completa departamento, provincia y distrito.');
+    document.getElementById('pedido-departamento')?.focus();
+    return;
+  }
+  guardarUbicacionCarrito(true);
+
   let mensaje = '🫒 *Pedido OLIBU*\n\n';
+  mensaje += '📍 *Ubicación de entrega*\n';
+  mensaje += 'Departamento: ' + departamento + '\n';
+  mensaje += 'Provincia: ' + provincia + '\n';
+  mensaje += 'Distrito: ' + distrito + '\n\n';
   let total = 0;
 
   carrito.forEach(function(item) {
@@ -695,7 +745,7 @@ function comprarWhatsApp() {
 
   mensaje += '─────────────────\n';
   mensaje += '*TOTAL: S/ ' + total.toFixed(2) + '*\n\n';
-  mensaje += '📦 Por favor indicar dirección de entrega.';
+  mensaje += '📦 Por favor coordinar la dirección exacta y entrega por este medio.';
 
   const url = 'https://wa.me/51950303041?text=' + encodeURIComponent(mensaje);
   window.open(url, '_blank');
@@ -719,6 +769,7 @@ function mostrarToast(mensaje) {
    INICIALIZACIÓN
 =========================== */
 document.addEventListener('DOMContentLoaded', function() {
+  cargarUbicacionCarrito();
   // El catálogo (generarCategorias, renderProductos, renderDestacados)
   // ahora lo dispara catalogo.js una vez que trae los productos desde
   // Supabase. Aquí solo dejamos lo que no depende de esos datos.
