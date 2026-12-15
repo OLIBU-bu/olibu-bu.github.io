@@ -3105,7 +3105,6 @@ body > * { flex-shrink: 0; }
 
 /* Superficies generales claras: tono de referencia enviado */
 body,
-.destacados-section,
 .historia-section,
 .beneficios-section,
 .contacto-section,
@@ -3157,9 +3156,30 @@ body,
 }
 
 /* Secciones de fondo claro mantienen tipografía original */
-.destacados-section,
 .historia-section,
 .beneficios-section,
 .contacto-section {
+  background: #f7f3ec !important;
+}
+
+
+/* Productos Estrella — fondo borgoña; tarjetas claras */
+.destacados-section {
+  background: var(--navidad-borgona) !important;
+}
+.destacados-section .section-pretitle,
+.destacados-section .section-title,
+.destacados-section .section-title em {
+  color: #fff !important;
+}
+.destacados-section .ver-todos-link,
+.destacados-section .ver-todos-link:hover {
+  color: var(--oro-light) !important;
+}
+.destacados-section .dest-card {
+  background: #f7f3ec !important;
+  border-color: rgba(255,255,255,.65);
+}
+.destacados-section .dest-img-wrap {
   background: #f7f3ec !important;
 }
