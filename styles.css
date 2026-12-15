@@ -3090,3 +3090,76 @@ body > * { flex-shrink: 0; }
 @media (max-width: 600px) {
   :root { --navidad-alto: 52px; }
 }
+
+
+/* =========================================
+   PALETA ACTUALIZADA — OLIBU
+   Beige cálido en superficies claras y rojo
+   borgoña detrás del catálogo de productos.
+========================================= */
+:root {
+  --beige: #f7f3ec;
+  --beige-dark: #eee9df;
+  --navidad-borgona: radial-gradient(ellipse at 50% 0%, #99202f 0%, #770c19 58%, #650912 100%);
+}
+
+/* Superficies generales claras: tono de referencia enviado */
+body,
+.destacados-section,
+.historia-section,
+.beneficios-section,
+.contacto-section,
+.categorias-visuales .cat-card,
+.dest-card {
+  background-color: #f7f3ec;
+}
+
+/* Mantener el catálogo completo sobre fondo rojo */
+#productos.productos-section {
+  background: var(--navidad-borgona) !important;
+}
+#productos .section-pretitle,
+#productos .section-title,
+#productos .section-title em,
+#productos .section-subtitle,
+#productos .resultados-info {
+  color: #fff !important;
+}
+
+/* Las tarjetas siguen claras para destacar los productos */
+#productos .product-card {
+  background: #f7f3ec !important;
+  border-color: rgba(255,255,255,.7);
+}
+#productos .product-img-wrap {
+  background: #f7f3ec !important;
+}
+#productos .product-info,
+#productos .product-info h3,
+#productos .product-info .product-name {
+  color: var(--negro);
+}
+
+/* Filtros legibles sobre el rojo */
+#productos .categorias-scroll button {
+  color: #fff;
+  border-color: rgba(255,255,255,.85);
+}
+#productos .categorias-scroll button:hover {
+  color: #fff;
+  border-color: var(--oro-light);
+  background: rgba(255,255,255,.1);
+}
+#productos .categorias-scroll button.activa {
+  color: #fff;
+  background: var(--verde);
+  border-color: var(--oro);
+}
+
+/* Secciones de fondo claro mantienen tipografía original */
+.destacados-section,
+.historia-section,
+.beneficios-section,
+.contacto-section {
+  background: #f7f3ec !important;
+}
