@@ -3066,3 +3066,27 @@ a.contacto-item:hover {
 }
 .banner-fullwidth .banner-fw-precios .bfp-item strong { color: #4a2e05 !important; }
 .banner-fullwidth .banner-fw-precios .bfp-item span { color: #9a7a40 !important; }
+
+
+/* Mejorar contraste de filtros y contador sobre el fondo navideño */
+#productos .categorias-scroll button,
+.productos-section .categorias-scroll button {
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,.88) !important;
+}
+#productos .categorias-scroll button:hover,
+.productos-section .categorias-scroll button:hover {
+  color: #ffffff !important;
+  border-color: #e5c65d !important;
+  background: rgba(255,255,255,.12) !important;
+}
+#productos .categorias-scroll button.activa,
+.productos-section .categorias-scroll button.activa {
+  color: #ffffff !important;
+  background: var(--verde) !important;
+  border-color: #e5c65d !important;
+}
+#productos .resultados-info,
+.productos-section .resultados-info {
+  color: #ffffff !important;
+}
