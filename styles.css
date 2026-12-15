@@ -3048,3 +3048,21 @@ a.contacto-item:hover {
   border-color: #d6b64e;
   color: #fff;
 }
+
+
+/* Ajustes solicitados: restaurar colores originales de footer y banner de miel */
+.footer {
+  background: linear-gradient(135deg, var(--verde) 0%, #103b25 100%) !important;
+}
+.banner-fullwidth {
+  background: linear-gradient(135deg, #f5e6c0 0%, #faf0d7 50%, #f0e0b0 100%) !important;
+}
+.banner-fullwidth .banner-fw-text h2 { color: #4a2e05 !important; }
+.banner-fullwidth .banner-fw-text h2 em { color: var(--oro) !important; }
+.banner-fullwidth .banner-fw-text p { color: #7a5a20 !important; }
+.banner-fullwidth .banner-fw-precios .bfp-item {
+  background: rgba(255,255,255,0.6) !important;
+  border-color: rgba(201,168,76,0.3) !important;
+}
+.banner-fullwidth .banner-fw-precios .bfp-item strong { color: #4a2e05 !important; }
+.banner-fullwidth .banner-fw-precios .bfp-item span { color: #9a7a40 !important; }
