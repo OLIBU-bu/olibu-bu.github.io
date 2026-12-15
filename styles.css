@@ -3090,3 +3090,15 @@ a.contacto-item:hover {
 .productos-section .resultados-info {
   color: #ffffff !important;
 }
+
+
+/* FIX CRÍTICO: las tarjetas del catálogo nunca deben quedar invisibles
+   si el observador de animación no dispara en el navegador. */
+#lista-productos,
+#lista-productos .product-card {
+  visibility: visible !important;
+}
+#lista-productos .product-card {
+  opacity: 1 !important;
+  transform: none !important;
+}
