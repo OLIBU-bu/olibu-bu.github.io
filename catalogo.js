@@ -19,6 +19,16 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 // renderDestacados, agregarCarrito, obtenerPrecio, etc.)
 let productos = [];
 
+
+/* Fotografías locales verificadas para los dos picadillos de 1.25 kg.
+   Sus registros de Supabase tienen imagen = null. */
+function olibuImagenPicadillo125(nombre) {
+  const clave = String(nombre || '').trim().toLowerCase();
+  if (clave === 'negra - picadillo - 1.25kg') return 'img/Negra - Picadillo - 1.25Kg.png';
+  if (clave === 'verde - picadillo - 1.25kg') return 'img/Verde - Picadillo - 1.25Kg.png';
+  return null;
+}
+
 async function cargarCatalogo() {
   try {
     const url =
@@ -44,7 +54,7 @@ async function cargarCatalogo() {
         id: p.id,
         nombre: p.nombre,
         categoria: p.categoria || 'Otro',
-        imagen: p.imagen || 'img/logo.png',
+        imagen: p.imagen || olibuImagenPicadillo125(p.nombre) || 'img/logo.png',
         stock: p.stock,
         precios: [{ min: 1, precio: parseFloat(p.precio) }].concat(tramos),
       };
