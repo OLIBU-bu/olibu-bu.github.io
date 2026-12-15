@@ -3183,3 +3183,15 @@ body,
 .destacados-section .dest-img-wrap {
   background: #f7f3ec !important;
 }
+
+/* Ubicación de entrega dentro del carrito */
+.carrito-ubicacion{display:none;margin-top:24px;padding:18px;border:1px solid var(--beige-dark);border-radius:14px;background:#fff}
+.carrito-ubicacion h4{margin:0 0 6px;color:var(--verde);font-size:16px;font-weight:600}
+.carrito-ubicacion>p{margin:0 0 14px;color:var(--gris);font-size:12px;line-height:1.5}
+.ubicacion-campos{display:grid;grid-template-columns:1fr;gap:11px}
+.ubicacion-campos label{display:flex;flex-direction:column;gap:5px;color:var(--gris);font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase}
+.ubicacion-campos input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #d8d8d3;border-radius:9px;outline:none;background:#fff;color:var(--negro);font:inherit;font-size:14px;letter-spacing:normal;text-transform:none}
+.ubicacion-campos input:focus{border-color:var(--verde-mid);box-shadow:0 0 0 3px rgba(45,110,71,.1)}
+.btn-guardar-ubicacion{width:100%;min-height:42px;margin-top:14px;border:0;border-radius:9px;background:var(--verde);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn-guardar-ubicacion:hover{background:var(--verde-mid)}
+.carrito-ubicacion .ubicacion-estado{margin:8px 0 0;color:var(--verde-mid);font-size:11px}
