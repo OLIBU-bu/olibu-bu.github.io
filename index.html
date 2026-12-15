@@ -422,8 +422,9 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="catalogo.js"></script>
+    <script src="catalogo.js"></script>
   <script src="script.js"></script>
+  <script src="promociones-web.js"></script>
 
   <!-- PROMO SLIDER DINÁMICO DESDE SUPABASE -->
   <script>
@@ -496,6 +497,22 @@
       promos.forEach((promo, i) => {
         const card = document.createElement('div');
         card.className = 'promo-card';
+        card.dataset.promoId = promo.id;
+        card.dataset.promoType = promo.tipo || 'publicitaria';
+        if (promo.tipo === 'compra_directa') {
+          card.classList.add('promo-card--comprable');
+          card.style.cursor = 'pointer';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', 'Agregar ' + (promo.titulo || 'promoción') + ' al carrito');
+          card.addEventListener('click', () => window.agregarPromocionWeb && window.agregarPromocionWeb(promo.id));
+          card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              window.agregarPromocionWeb && window.agregarPromocionWeb(promo.id);
+            }
+          });
+        }
         const img = document.createElement('img');
         img.src = promo.imagen_url;
         img.alt = promo.titulo || ('Promoción ' + (i + 1));
@@ -504,7 +521,7 @@
         const shine = document.createElement('div');
         shine.className = 'promo-card-shine';
         card.appendChild(shine);
-        if (promo.enlace) {
+        if (promo.enlace && promo.tipo !== 'compra_directa') {
           const link = document.createElement('a');
           link.href = promo.enlace;
           link.target = '_blank';
@@ -529,7 +546,7 @@
     async function loadPromos() {
       try {
         const response = await fetch(
-          SB_URL + '/rest/v1/promociones?select=id,titulo,imagen_url,enlace,orden,activo,duracion_segundos&activo=eq.true&order=orden.asc,creado_en.asc',
+          SB_URL + '/rest/v1/promociones?select=id,titulo,imagen_url,enlace,orden,activo,duracion_segundos,tipo,modalidad_precio,precio_paquete&activo=eq.true&order=orden.asc,creado_en.asc',
           { headers: headers(), cache: 'no-store' }
         );
         if (!response.ok) throw new Error('HTTP ' + response.status);

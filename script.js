@@ -5,6 +5,7 @@
 /* VARIABLES GLOBALES */
 let categoriaActual = 'Todos';
 let carrito = [];
+let carritoPromos = [];
 let totalCarrito = 0;
 let productoModal = null;
 let cantidadModal = 1;
@@ -602,11 +603,12 @@ function actualizarCarrito() {
   const ubicacionEl = document.getElementById('carrito-ubicacion');
 
   listaEl.innerHTML = '';
-  if (ubicacionEl) ubicacionEl.style.display = carrito.length ? 'block' : 'none';
+  const hayItemsCarrito = carrito.length > 0 || carritoPromos.length > 0;
+  if (ubicacionEl) ubicacionEl.style.display = hayItemsCarrito ? 'block' : 'none';
   let total = 0;
   let hayMayorista = false;
 
-  if (carrito.length === 0) {
+  if (!hayItemsCarrito) {
     emptyEl.classList.add('visible');
     if (footerEl) footerEl.style.display = 'none';
   } else {
@@ -646,6 +648,33 @@ function actualizarCarrito() {
     listaEl.appendChild(li);
   });
 
+  carritoPromos.forEach(function(promo, promoIndex) {
+    const precioPack = promo.modalidad === 'paquete'
+      ? Number(promo.precioPaquete)
+      : promo.productos.reduce(function(sum, p) { return sum + Number(p.precioPromocional) * p.cantidad; }, 0);
+    const subtotalPack = precioPack * promo.cantidadPaquetes;
+    total += subtotalPack;
+    const li = document.createElement('li');
+    li.className = 'item-carrito item-carrito-promocion';
+    const productosHtml = promo.productos.map(function(p) {
+      return '<div class="promo-carrito-producto"><span>' + escaparHTMLCarrito(p.nombre) + ' × ' + p.cantidad + '</span></div>';
+    }).join('');
+    li.innerHTML =
+      '<div class="item-top"><div class="item-detalles">' +
+        '<p class="item-nombre">🎁 ' + escaparHTMLCarrito(promo.titulo) + '</p>' +
+        '<span class="item-may-tag">Promoción vigente</span>' +
+        productosHtml +
+        '<p class="item-precio-unit">' + (promo.modalidad === 'paquete' ? 'Precio especial del paquete' : 'Precios promocionales por producto') + '</p>' +
+      '</div></div>' +
+      '<div class="item-controls"><div class="qty-controls">' +
+        '<button onclick="cambiarCantidadPromocion(' + promoIndex + ', -1)" aria-label="Quitar un pack">−</button>' +
+        '<span class="qty-num">' + promo.cantidadPaquetes + ' pack(s)</span>' +
+        '<button onclick="cambiarCantidadPromocion(' + promoIndex + ', 1)" aria-label="Agregar un pack">+</button>' +
+      '</div><span class="item-subtotal">S/ ' + subtotalPack.toFixed(2) + '</span></div>' +
+      '<button class="btn-eliminar" onclick="eliminarPromocionCarrito(' + promoIndex + ')">✕ Quitar promoción</button>';
+    listaEl.appendChild(li);
+  });
+
   if (totalSpan) totalSpan.textContent = total.toFixed(2);
   totalCarrito = total;
 
@@ -656,9 +685,36 @@ function actualizarCarrito() {
   actualizarContador();
 }
 
+function escaparHTMLCarrito(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function(char) {
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]);
+  });
+}
+
+function cambiarCantidadPromocion(index, cambio) {
+  const promo = carritoPromos[index];
+  if (!promo) return;
+  const nuevaCantidad = promo.cantidadPaquetes + cambio;
+  if (nuevaCantidad <= 0) { eliminarPromocionCarrito(index); return; }
+  for (const item of promo.productos) {
+    const producto = productos.find(function(p) { return p.id == item.id; });
+    if (producto && producto.stock != null && producto.stock < item.cantidad * nuevaCantidad) {
+      mostrarToast('No hay stock suficiente para agregar otro pack de esta promoción.');
+      return;
+    }
+  }
+  promo.cantidadPaquetes = nuevaCantidad;
+  actualizarCarrito();
+}
+
+function eliminarPromocionCarrito(index) {
+  carritoPromos.splice(index, 1);
+  actualizarCarrito();
+}
+
 function actualizarContador() {
   const badge = document.getElementById('contador-carrito');
-  const totalItems = carrito.reduce(function(sum, item) { return sum + item.cantidad; }, 0);
+  const totalItems = carrito.reduce(function(sum, item) { return sum + item.cantidad; }, 0) + carritoPromos.reduce(function(sum, promo) { return sum + promo.productos.reduce(function(n, p) { return n + p.cantidad * promo.cantidadPaquetes; }, 0); }, 0);
   if (badge) badge.textContent = totalItems;
 }
 
@@ -714,7 +770,7 @@ function guardarUbicacionCarrito(silencioso) {
    COMPRAR POR WHATSAPP
 =========================== */
 function comprarWhatsApp() {
-  if (carrito.length === 0) return;
+  if (carrito.length === 0 && carritoPromos.length === 0) return;
 
   const departamento = (document.getElementById('pedido-departamento')?.value || '').trim();
   const provincia = (document.getElementById('pedido-provincia')?.value || '').trim();
@@ -741,6 +797,19 @@ function comprarWhatsApp() {
     total += subtotal;
     mensaje += '• ' + producto.nombre + '\n';
     mensaje += '  Cantidad: ' + item.cantidad + ' × S/ ' + precio.toFixed(2) + ' = S/ ' + subtotal.toFixed(2) + '\n\n';
+  });
+
+  carritoPromos.forEach(function(promo) {
+    const precioPack = promo.modalidad === 'paquete'
+      ? Number(promo.precioPaquete)
+      : promo.productos.reduce(function(sum, p) { return sum + Number(p.precioPromocional) * p.cantidad; }, 0);
+    const subtotalPack = precioPack * promo.cantidadPaquetes;
+    total += subtotalPack;
+    mensaje += '🎁 *' + promo.titulo + '* × ' + promo.cantidadPaquetes + '\\n';
+    promo.productos.forEach(function(p) {
+      mensaje += '  • ' + p.nombre + ' — ' + (p.cantidad * promo.cantidadPaquetes) + ' und.\\n';
+    });
+    mensaje += '  Precio promocional: S/ ' + subtotalPack.toFixed(2) + '\\n\\n';
   });
 
   mensaje += '─────────────────\n';
