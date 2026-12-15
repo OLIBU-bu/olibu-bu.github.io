@@ -3011,3 +3011,66 @@ a.contacto-item:hover {
         font-size: 13px;
     }
 }
+
+
+/* =========================================
+   OLIBU — TEMPORADA NAVIDEÑA
+   Fondos borgoña + decoración inferior fija
+========================================= */
+.categorias-visuales,
+.productos-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(153, 28, 42, 0.92) 0%, rgba(119, 12, 25, 0.98) 58%, #650912 100%);
+  position: relative;
+  color: #fff;
+}
+.categorias-visuales { padding-bottom: 58px; }
+.productos-section { padding-top: 82px; padding-bottom: 120px; }
+.categorias-visuales .cat-titulo,
+.productos-section .section-title { color: #fff; }
+.categorias-visuales .cat-titulo em,
+.productos-section .section-title em { color: #e3c34c; }
+.categorias-visuales .cat-subtitulo,
+.productos-section .section-pretitle,
+.productos-section .section-subtitle,
+.productos-section .resultados-info { color: #f4e8dc; }
+.productos-section .section-pretitle { color: #f1d98a; }
+.productos-section .categorias-scroll button {
+  border-color: rgba(255,255,255,.82);
+  color: #fff;
+  background: rgba(255,255,255,.035);
+}
+.productos-section .categorias-scroll button:hover {
+  border-color: #e3c34c;
+  color: #ffe9a0;
+}
+.productos-section .categorias-scroll button.activa {
+  background: var(--verde);
+  border-color: #d6b64e;
+  color: #fff;
+}
+.productos-section .buscador {
+  border-color: rgba(255,255,255,.75);
+}
+.productos-section .search-icon { color: #6b7c73; }
+.productos-section .cat-card,
+.productos-section .product-card { color: var(--negro); }
+#olibu-christmas-footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(68px, 8vw, 116px);
+  object-fit: fill;
+  object-position: bottom center;
+  pointer-events: none;
+  z-index: 9001;
+}
+@media (max-width: 768px) {
+  .productos-section { padding-top: 64px; padding-bottom: 100px; }
+  .categorias-visuales { padding-bottom: 42px; }
+  #olibu-christmas-footer { height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #olibu-christmas-footer { display: none; }
+}
