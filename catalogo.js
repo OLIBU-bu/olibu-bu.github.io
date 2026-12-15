@@ -44,7 +44,7 @@ async function cargarCatalogo() {
         id: p.id,
         nombre: p.nombre,
         categoria: p.categoria || 'Otro',
-        imagen: p.imagen || 'img/logo.png',
+        imagen: p.imagen || 'img/producto-sin-imagen.svg',
         stock: p.stock,
         precios: [{ min: 1, precio: parseFloat(p.precio) }].concat(tramos),
       };
