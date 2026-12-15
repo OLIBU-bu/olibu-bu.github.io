@@ -770,7 +770,7 @@ function guardarUbicacionCarrito(silencioso) {
    COMPRAR POR WHATSAPP
 =========================== */
 function comprarWhatsApp() {
-  if (carrito.length === 0) return;
+  if (carrito.length === 0 && carritoPromos.length === 0) return;
 
   const departamento = (document.getElementById('pedido-departamento')?.value || '').trim();
   const provincia = (document.getElementById('pedido-provincia')?.value || '').trim();
