@@ -3014,156 +3014,79 @@ a.contacto-item:hover {
 
 /* =========================================
    OLIBU — TEMPORADA NAVIDEÑA
-   Fondos borgoña + decoración inferior fija
+   Borgoña solo en categorías y footer.
 ========================================= */
-.categorias-visuales,
-.productos-section {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(153, 28, 42, 0.92) 0%, rgba(119, 12, 25, 0.98) 58%, #650912 100%);
-  position: relative;
-  color: #fff;
-}
-.categorias-visuales { padding-bottom: 58px; }
-.productos-section { padding-top: 82px; padding-bottom: 120px; }
-.categorias-visuales .cat-titulo,
-.productos-section .section-title { color: #fff; }
-.categorias-visuales .cat-titulo em,
-.productos-section .section-title em { color: #e3c34c; }
-.categorias-visuales .cat-subtitulo,
-.productos-section .section-pretitle,
-.productos-section .section-subtitle,
-.productos-section .resultados-info { color: #f4e8dc; }
-.productos-section .section-pretitle { color: #f1d98a; }
-.productos-section .categorias-scroll button {
-  border-color: rgba(255,255,255,.82);
-  color: #fff;
-  background: rgba(255,255,255,.035);
-}
-.productos-section .categorias-scroll button:hover {
-  border-color: #e3c34c;
-  color: #ffe9a0;
-}
-.productos-section .categorias-scroll button.activa {
-  background: var(--verde);
-  border-color: #d6b64e;
-  color: #fff;
+:root {
+  --navidad-borgona: radial-gradient(ellipse at 50% 0%, #99202f 0%, #770c19 58%, #650912 100%);
+  --navidad-alto: clamp(56px, 9.375vw, 150px);
 }
 
-
-/* Ajustes solicitados: restaurar colores originales de footer y banner de miel */
-.footer {
-  background: linear-gradient(135deg, var(--verde) 0%, #103b25 100%) !important;
-}
-.banner-fullwidth {
-  background: linear-gradient(135deg, #f5e6c0 0%, #faf0d7 50%, #f0e0b0 100%) !important;
-}
-.banner-fullwidth .banner-fw-text h2 { color: #4a2e05 !important; }
-.banner-fullwidth .banner-fw-text h2 em { color: var(--oro) !important; }
-.banner-fullwidth .banner-fw-text p { color: #7a5a20 !important; }
-.banner-fullwidth .banner-fw-precios .bfp-item {
-  background: rgba(255,255,255,0.6) !important;
-  border-color: rgba(201,168,76,0.3) !important;
-}
-.banner-fullwidth .banner-fw-precios .bfp-item strong { color: #4a2e05 !important; }
-.banner-fullwidth .banner-fw-precios .bfp-item span { color: #9a7a40 !important; }
-
-
-/* Mejorar contraste de filtros y contador sobre el fondo navideño */
-#productos .categorias-scroll button,
-.productos-section .categorias-scroll button {
-  color: #ffffff !important;
-  border-color: rgba(255,255,255,.88) !important;
-}
-#productos .categorias-scroll button:hover,
-.productos-section .categorias-scroll button:hover {
-  color: #ffffff !important;
-  border-color: #e5c65d !important;
-  background: rgba(255,255,255,.12) !important;
-}
-#productos .categorias-scroll button.activa,
-.productos-section .categorias-scroll button.activa {
-  color: #ffffff !important;
-  background: var(--verde) !important;
-  border-color: #e5c65d !important;
-}
-#productos .resultados-info,
-.productos-section .resultados-info {
-  color: #ffffff !important;
-}
-
-
-/* FIX CRÍTICO: las tarjetas del catálogo nunca deben quedar invisibles
-   si el observador de animación no dispara en el navegador. */
-#lista-productos,
-#lista-productos .product-card {
-  visibility: visible !important;
-}
-#lista-productos .product-card {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-
-/* =========================================
-   AJUSTES NAVIDEÑOS — OLIBU
-   Fondo rojo solo en el catálogo.
-   Footer al final del contenido y nieve fija.
-========================================= */
-
-/* El fondo borgoña se limita exclusivamente a la sección de productos. */
+/* Explora por Categoría */
 .categorias-visuales {
-  background: transparent !important;
+  background: var(--navidad-borgona);
+  padding: 56px 0 58px;
 }
-#productos.productos-section {
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(153, 28, 42, 0.96) 0%,
-    rgba(119, 12, 25, 0.99) 58%,
-    #650912 100%
-  ) !important;
+.categorias-visuales .cat-titulo,
+.categorias-visuales .cat-titulo em,
+.categorias-visuales .cat-subtitulo {
+  color: #fff;
 }
+.categorias-visuales .cat-titulo em { font-style: italic; }
+.categorias-visuales .cat-subtitulo { opacity: .92; }
 
-/* Estructura de página: empuja el footer al final cuando hay poco contenido. */
-html {
-  min-height: 100%;
+/* Tarjetas blancas/crema sobre el fondo borgoña */
+.categorias-visuales .cat-card {
+  background: #fff;
+  color: var(--negro);
+  border: 1.5px solid rgba(255,255,255,.5);
 }
+.categorias-visuales .cat-card:hover { border-color: rgba(255,255,255,.85); }
+.categorias-visuales .cat-img-wrap:not(.cat-ver-todo) { background: var(--beige); }
+.categorias-visuales .cat-info strong { color: var(--negro); }
+.categorias-visuales .cat-info span { color: var(--gris); }
+
+/* Footer al final del documento */
+html { min-height: 100%; }
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
+body > * { flex-shrink: 0; }
+
 .footer {
+  background: var(--navidad-borgona);
   width: 100%;
   margin-top: auto;
   flex-shrink: 0;
-  padding-bottom: clamp(64px, 9vw, 145px);
+  position: relative;
+  padding-bottom: calc(var(--navidad-alto) + 12px);
 }
+.footer .footer-brand p,
+.footer .footer-links a,
+.footer .footer-links span { color: rgba(255,255,255,.82); }
+.footer .footer-links a:hover { color: #fff; }
+.footer .footer-bottom p { color: rgba(255,255,255,.7); }
 
-/* Borde de nieve y regalos siempre pegado al borde inferior de la ventana. */
+/* Nieve y regalos fijos al borde inferior de la ventana */
 #olibu-christmas-footer {
-  position: fixed !important;
+  position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   display: block;
   width: 100%;
-  height: clamp(58px, 9vw, 145px);
-  max-height: 18vh;
+  max-width: 100%;
+  height: var(--navidad-alto);
   object-fit: fill;
   object-position: center bottom;
   margin: 0;
   padding: 0;
   pointer-events: none;
+  user-select: none;
   z-index: 8998;
 }
-
-/* En móviles, conservar el adorno visible sin tapar demasiado contenido. */
 @media (max-width: 600px) {
-  #olibu-christmas-footer {
-    height: 62px;
-    max-height: 12vh;
-  }
-  .footer {
-    padding-bottom: 66px;
-  }
+  :root { --navidad-alto: 52px; }
 }
